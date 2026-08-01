@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Hub: 52 Claude Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0F;
+  --surface: #111118;
+  --card: #16161F;
+  --card-hover: #1C1C28;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.14);
+  --text: #F0F0F5;
+  --muted: #7A7A8C;
+  --faint: #3A3A4A;
+  --accent: #7C6AF5;
+  --accent-soft: rgba(124,106,245,0.12);
+  --accent-border: rgba(124,106,245,0.3);
+  --green: #4ADE80;
+  --green-soft: rgba(74,222,128,0.1);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251,191,36,0.1);
+  --coral: #F87171;
+  --coral-soft: rgba(248,113,113,0.1);
+  --teal: #2DD4BF;
+  --teal-soft: rgba(45,212,191,0.1);
+  --pink: #F472B6;
+  --pink-soft: rgba(244,114,182,0.1);
+  --blue: #60A5FA;
+  --blue-soft: rgba(96,165,250,0.1);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+header {
+  padding: 48px 24px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.header-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #F0F0F5 0%, #9B8CF2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header-sub {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 520px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.meta-pill {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+}
+.meta-pill strong { color: var(--text); }
+
+/* SEARCH + FILTER */
+.controls {
+  padding: 0 24px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(to bottom, var(--bg) 80%, transparent);
+  padding-top: 16px;
+}
+.search-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 16px;
+}
+#search {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 12px 16px 12px 42px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+#search:focus { border-color: var(--accent-border); }
+#search::placeholder { color: var(--faint); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.filter-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* MAIN GRID */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 32px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+/* SKILL CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.card:hover {
+  background: var(--card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+.card:hover::before { opacity: 1; }
+.card.cat-discovery::before { background: var(--muted); }
+.card.cat-pm::before { background: var(--accent); }
+.card.cat-strategy::before { background: var(--teal); }
+.card.cat-content::before { background: var(--amber); }
+.card.cat-finance::before { background: var(--green); }
+.card.cat-tech::before { background: var(--blue); }
+.card.cat-personal::before { background: var(--pink); }
+.card.cat-ops::before { background: var(--coral); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: var(--mono);
+}
+.cat-tag {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cat-tag.cat-discovery { background: rgba(122,122,140,0.15); color: var(--muted); }
+.cat-tag.cat-pm { background: var(--accent-soft); color: var(--accent); }
+.cat-tag.cat-strategy { background: var(--teal-soft); color: var(--teal); }
+.cat-tag.cat-content { background: var(--amber-soft); color: var(--amber); }
+.cat-tag.cat-finance { background: var(--green-soft); color: var(--green); }
+.cat-tag.cat-tech { background: var(--blue-soft); color: var(--blue); }
+.cat-tag.cat-personal { background: var(--pink-soft); color: var(--pink); }
+.cat-tag.cat-ops { background: var(--coral-soft); color: var(--coral); }
+
+.card-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.toggle-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+  background: rgba(0,0,0,0.3);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.copy-btn {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hover);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.copy-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.copy-btn.copied {
+  background: var(--green-soft);
+  border-color: rgba(74,222,128,0.3);
+  color: var(--green);
+}
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  max-width: 580px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.modal-close:hover { color: var(--text); border-color: var(--border-hover); }
+.modal-cat { margin-bottom: 10px; }
+.modal-name {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.modal-desc {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.modal-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  margin-bottom: 10px;
+}
+.modal-what-it-does {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.modal-example {
+  background: rgba(124,106,245,0.06);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.modal-example strong { color: var(--accent); font-weight: 500; }
+.modal-toggle-section {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-toggle-val {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+}
+.modal-copy-btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.modal-copy-btn:hover { background: rgba(124,106,245,0.2); }
+.modal-copy-btn.copied { background: var(--green-soft); border-color: rgba(74,222,128,0.3); color: var(--green); }
+
+/* COMBOS SECTION */
+.combos-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.combos-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.combos-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.combo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  transition: all 0.18s;
+}
+.combo-card:hover {
+  border-color: var(--border-hover);
+  background: var(--card-hover);
+}
+.combo-number {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+.combo-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.combo-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.combo-skill {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 5px;
+  display: inline-block;
+  width: fit-content;
+}
+.combo-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.combo-outcome {
+  font-size: 12px;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 6px;
+  padding: 6px 10px;
+  line-height: 1.5;
+}
+.combo-usefor {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 8px;
+  font-family: var(--mono);
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--faint);
+  font-size: 14px;
+}
+
+/* COUNT BAR */
+.count-bar {
+  font-size: 12px;
+  color: var(--faint);
+  margin-bottom: 16px;
+  font-family: var(--mono);
+}
+
+/* FOOTER */
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: gap;
+  gap: 12px;
+}
+.footer-note {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  header { padding: 32px 16px 20px; }
+  .controls { padding: 12px 16px 16px; }
+  main { padding: 0 16px 60px; }
+  footer { padding: 20px 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .combo-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 26px; }
+  .modal { padding: 20px; border-radius: var(--radius); }
+  .modal-toggle-section { flex-direction: column; align-items: flex-start; }
+  .modal-toggle-val { font-size: 11.5px; word-break: break-all; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 3px; }
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .card, .combo-card, .copy-btn, .modal-copy-btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Personal OS</div>
+  <h1>52 Claude Skills</h1>
+  <p class="header-sub">Every skill Vikram built, loaded into one place. Click any card to see what it does, how to use it, and when to use it. Copy the toggle phrase and activate it in any chat.</p>
+  <div class="header-meta">
+    <span class="meta-pill"><strong>52</strong> skills</span>
+    <span class="meta-pill"><strong>8</strong> categories</span>
+    <span class="meta-pill">Stack up to <strong>3</strong> at once</span>
+    <span class="meta-pill">Start with <strong>skill discovery</strong></span>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search" placeholder="Search by skill name, problem type, or keyword..." autocomplete="off" spellcheck="false">
+  </div>
+  <div class="filters" id="filters"></div>
+</div>
+
+<main>
+  <div class="count-bar" id="count-bar"></div>
+  <div id="cards-container"></div>
+
+  <!-- COMBOS SECTION -->
+  <div class="combos-section" id="combos-section">
+    <div class="combos-title">Power Combos</div>
+    <p class="combos-sub">Stack multiple skills on the same problem. These combinations are tested  -  each skill covers a gap the other leaves open.</p>
+    <div class="combo-grid" id="combos-grid"></div>
+  </div>
+</main>
+
+<footer>
+  <span class="footer-note">Built Aug 2026 · 52 skills · Vikram's library</span>
+  <span class="footer-note">Say "use skill discovery" when unsure which skill to activate</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div class="modal-cat" id="modal-cat"></div>
+    <div class="modal-name" id="modal-name"></div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div class="modal-section-title">What it does</div>
+    <div class="modal-what-it-does" id="modal-what"></div>
+    <div class="modal-section-title" style="margin-top:16px">Example use</div>
+    <div class="modal-example" id="modal-example"></div>
+    <div class="modal-section-title" style="margin-top:16px">Toggle phrase</div>
+    <div class="modal-toggle-section">
+      <span class="modal-toggle-val" id="modal-toggle"></span>
+      <button class="modal-copy-btn" id="modal-copy-btn">Copy</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS = [
+  { id: 'all', label: 'All' },
+  { id: 'discovery', label: 'Discovery' },
+  { id: 'pm', label: 'PM' },
+  { id: 'strategy', label: 'Strategy' },
+  { id: 'content', label: 'Content' },
+  { id: 'finance', label: 'Finance' },
+  { id: 'tech', label: 'Tech' },
+  { id: 'personal', label: 'Personal' },
+  { id: 'ops', label: 'Operations' },
+];
+
+const SKILLS = [
+  { id: 'skill-discovery', cat: 'discovery', name: 'skill-discovery',
+    short: 'Scans your chat and recommends which skills to use, with confidence scores and exact toggle phrases.',
+    what: 'Reads everything in your current conversation, maps it against all 52 skills, and outputs a ranked list of which ones are relevant. Includes confidence scores, exact toggle phrases, and an honest verdict when Claude alone is better than any skill.',
+    example: '<strong>You say:</strong> "use skill discovery" at any point in a chat.<br><br><strong>Output you get:</strong> "For this growth problem I recommend: (1) first-principles-solver  -  9/10 confidence, use it to decompose the problem before prescribing. (2) metrics-architect  -  8/10, use it after to design the success metric."',
+    toggle: 'use skill discovery' },
+
+  { id: 'libero', cat: 'pm', name: 'libero-product-mindset',
+    short: 'A senior PM\'s mental model: diagnose before prescribing, anchor on the top outcome, validate evidence.',
+    what: 'Activates a specific PM\'s thinking patterns extracted from a real working transcript. Commits instead of hedging. Diagnoses problems fully before proposing solutions. Validates every claim. Keeps one contradiction visible. Writes for the person who will probe.',
+    example: '<strong>You say:</strong> "use Libero\'s product mindset  -  Zepto wants to grow category adoption among repeat users."<br><br><strong>Output:</strong> Breaks down frequency into components first (no solution yet), identifies which component has the most leverage, names what the data cannot see, then introduces one intervention as a lever on that component. No menu of options. One committed direction.',
+    toggle: "use Libero's product mindset" },
+
+  { id: 'first-principles', cat: 'strategy', name: 'first-principles-solver',
+    short: 'Decompose any hard problem to fundamentals. Rebuild from scratch. Strips assumed solutions out.',
+    what: 'Takes a problem, removes the assumed solution from the problem statement, decomposes to base facts (physics/economics/regulation), builds a cost/constraint tree, generates 3 solution shapes from scratch (including one that looks weird by industry standards), then re-admits real-world constraints and picks one with a cheap experiment to test it.',
+    example: '<strong>Problem:</strong> "We need a CDP for our EdTech platform."<br><br><strong>Output after stripping the assumption:</strong> "The actual objective is: message the right student at the right moment. Here are 3 ways to do that starting from base facts  -  one of which does not involve a CDP at all and costs 80% less."',
+    toggle: 'use first principles solver skill' },
+
+  { id: 'adversary', cat: 'strategy', name: 'adversary',
+    short: 'Red-teams your decisions in 5 steps before you commit. Pre-mortem, steelman-then-attack, constraint audit.',
+    what: 'Runs a fixed 5-step attack sequence: (1) pre-mortem  -  what killed this in 12 months, (2) steelman-then-switch  -  best case FOR your plan, then attacks that version, (3) constraint audit  -  labels each assumption Real/Inherited/Imaginary, (4) second-order effects  -  if it works, then what?, (5) opportunity cost  -  what does this yes say no to. Ends with the strongest surviving version of the plan.',
+    example: '<strong>You say:</strong> "use adversary skill  -  I\'m thinking of leaving AESL for an APM role in 3 months."<br><br><strong>Output:</strong> Names the 3 most probable ways this fails, steelmans the case for staying, flags which of your assumptions are imaginary, asks what happens to your financial runway if APM hiring freezes, and ends with either "this survives, proceed" or a stronger version of the plan.',
+    toggle: 'use adversary skill' },
+
+  { id: 'product-strategist', cat: 'pm', name: 'product-strategist',
+    short: 'Develop and stress-test product strategy: where to play, how to win, sequencing, moats.',
+    what: 'Uses the Rumelt strategy kernel: every output has a real diagnosis (not "grow engagement" but the specific honest challenge), a guiding policy that concentrates force, and coherent actions that reinforce each other. Forces 2 explicit non-goals. Distinguishes strategy from planning. Ends with the riskiest assumption and cheapest test.',
+    example: '<strong>You say:</strong> "use product strategist skill  -  Blinkit wants to grow in non-food categories."<br><br><strong>Output:</strong> Diagnosis: trust gap for non-grocery items, not discovery gap. Policy: establish category credibility via one trusted brand per new category before breadth. Actions: 3 sequenced moves. Non-goals: electronics before apparel. Riskiest assumption: users trust Blinkit for quality claims.',
+    toggle: 'use product strategist skill' },
+
+  { id: 'metrics', cat: 'pm', name: 'metrics-architect',
+    short: 'Design metric systems: north star, metric trees, KPI frameworks, guardrails. Kills vanity metrics.',
+    what: 'Selects a north star that captures value delivered to users AND leads revenue. Decomposes it into a metric tree with team ownership per branch. Pairs every target metric with a guardrail counter-metric. Translates into KRA format on a 1-5 scale. Audits for vanity metrics: downloads, registrations, GMV-without-margin, cumulative charts.',
+    example: '<strong>You say:</strong> "use metrics architect skill  -  define success for a Blinkit Mission Baskets feature."<br><br><strong>Output:</strong> North star: % MAU adding 1+ item from a new category/month. Supporting: mission-basket usage rate, new-category attach rate, 30-day repeat of newly tried categories. Guardrail: return rate on new-category items. Baseline: currently 0  -  flag this.',
+    toggle: 'use metrics architect skill' },
+
+  { id: 'experiment', cat: 'pm', name: 'experiment-designer',
+    short: 'Design rigorous A/B tests with hypothesis, sample size, guardrails, runtime rules. Interprets results.',
+    what: 'Forces a complete hypothesis with a mechanism before any test. Computes minimum detectable effect and required sample size from baseline traffic. Defines randomization unit, runtime (no peeking), and a pre-registered decision rule. On results: checks for novelty effect, Simpson\'s paradox, survivorship bias, p-hacking. Verdicts: Ship / Iterate / Kill.',
+    example: '<strong>You say:</strong> "use experiment designer skill  -  we want to test Mission Baskets on 10% of Blinkit users."<br><br><strong>Output:</strong> Hypothesis with mechanism. MDE calculation showing you need 3.2M impressions to detect a 2% lift. Runtime: 4 weeks minimum covering full weekly cycles. Guardrail: don\'t let return rate increase >1.5%. Pre-registered rule: ship if primary +2% at p<0.05 and no guardrail breach.',
+    toggle: 'use experiment designer skill' },
+
+  { id: 'competitive', cat: 'strategy', name: 'competitive-teardown',
+    short: 'Deep competitive analysis: positioning, funnel walk, pricing architecture, 3 strategic moves.',
+    what: '6-step teardown: (1) positioning autopsy  -  stated vs revealed positioning, (2) funnel walk  -  signup to paywall with time-to-value measured, (3) pricing architecture  -  tiers, fences, expansion levers, (4) capability matrix  -  honest better/parity/worse scoring on what customers weigh, (5) economic read  -  funding signals, release velocity, cost structure, (6) 3 moves: neutralize, differentiate, ignore-with-confidence.',
+    example: '<strong>You say:</strong> "use competitive teardown skill  -  Zepto vs Blinkit on quick delivery."<br><br><strong>Output:</strong> Zepto\'s stated positioning vs what their product actually optimizes (speed theatre vs assortment). Funnel walk with friction points. Pricing: Zepto charges delivery fees more aggressively. Capability matrix. Economic read: Zepto\'s dark store density creates a cost floor Blinkit can\'t easily follow. 3 moves.',
+    toggle: 'use competitive teardown skill' },
+
+  { id: 'research', cat: 'pm', name: 'research-synthesizer',
+    short: 'Design unbiased surveys and synthesize raw research into ranked insights. Bias-audits every question.',
+    what: 'Survey design: every question maps to a decision (orphan questions deleted), bias audit per question (leading wording, acquiescence bias, order effects), sampling honesty about what the sample cannot generalize to. Synthesis: codes into themes with frequency AND intensity, segments before concluding, ranks by frequency x impact x strategic fit, separates verified pain from requested solution. Output: top-5 insights each with evidence quote, affected segment, confidence, recommended action.',
+    example: '<strong>You say:</strong> "use research synthesizer skill  -  here are 45 survey responses about Blinkit shopping behavior."<br><br><strong>Output:</strong> 5 ranked insights. Insight 1 (high frequency, high impact): "Users mentally bucket Blinkit as a weekly grocery top-up, not a discovery platform. Evidence: 38/45 listed last 3 orders as repeat items. Affected segment: 6+ orders/month users. Action: test mission-based entry points in search."',
+    toggle: 'use research synthesizer skill' },
+
+  { id: 'deck', cat: 'content', name: 'deck-designer',
+    short: 'Structure presentations with assertion headlines. One idea per slide. Reading titles delivers the whole argument.',
+    what: 'Writes the storyline as assertion headlines first  -  each title is a full-sentence claim, not a topic label. Structures using decision deck pattern (Situation → Complication → Options → Recommendation → Ask) or review deck (Results → Drivers → Risks → Asks). One idea per slide, detail in appendix, one chart per data slide with takeaway annotated on the chart. Outputs a slide-by-slide outline with headline + content + visual spec.',
+    example: '<strong>Instead of:</strong> Slide 4: "User Behavior"<br><br><strong>Output:</strong> Slide 4: "Repeat users have collapsed Blinkit into a reorder button  -  and that caps growth" → Content: frequency data by user cohort, one chart showing % orders from repeat items over 6 months. Visual: simple line chart annotated at the inflection point.',
+    toggle: 'use deck designer skill' },
+
+  { id: 'data', cat: 'pm', name: 'data-analyst',
+    short: 'Analyze datasets, diagnose metric drops, cohort and funnel analysis, build dashboard specs.',
+    what: 'Question before query: states the decision the analysis serves. Data quality gate first: nulls, duplicates, metric definition mismatches. Diagnosis method for drops: segment (geography, cohort, plan, platform), decompose (rate × volume), time-align with events. Funnel defaults: step conversion AND time-between-steps, always shows denominators. Dashboard design: max 8 tiles, every metric has an owner and a target, annotation layer for launches.',
+    example: '<strong>You say:</strong> "use data analyst skill  -  our DAU dropped 12% last week, here\'s the export."<br><br><strong>Output:</strong> Data quality check first. Then: was this rate or volume? Segment by platform  -  the drop is iOS-only, which aligns with the App Store update on Tuesday. Root cause: not a product issue, a distribution issue. Recommendation: expedite iOS bug fix, not a product change.',
+    toggle: 'use data analyst skill' },
+
+  { id: 'learning', cat: 'personal', name: 'learning-distiller',
+    short: 'Turn books, videos, podcasts into retained knowledge: core claim, 5 ideas, transfer map, flashcards.',
+    what: 'For any source: (1) core claim in one paragraph  -  what the author actually argues, not the table of contents, (2) 5 load-bearing ideas with reasoning compressed to 2-3 sentences each, (3) honest criticism  -  where the material is weak, dated, or self-serving, (4) transfer map  -  applies each idea to your actual contexts (PM work, AESL, fellowship, trading), (5) 5-8 spaced-repetition Q&A cards plus a "when to reach for this" trigger for each idea.',
+    example: '<strong>You say:</strong> "use learning distiller skill  -  summarize Inspired by Marty Cagan."<br><br><strong>Output:</strong> Core claim: most teams are building features, not solving customer problems. Load-bearing idea 1: outcome-based roadmaps vs feature roadmaps (with Cagan\'s reasoning). Transfer map: how this applies to your NextLeap graduation project framing. 5 flashcards for retention.',
+    toggle: 'use learning distiller skill' },
+
+  { id: 'promo', cat: 'ops', name: 'promotion-case-builder',
+    short: 'Build promotion and appraisal cases: level-gap analysis, impact ledger, scope narrative, sponsor map.',
+    what: 'Level-gap analysis: maps evidence against next-level expectations, not effort expended. Impact ledger: every claim in Result → Scope → Attribution form ("drove X outcome affecting Y, my contribution was Z"). Scope narrative: shows you already operating at the next level. Sponsor map: who decides, who influences, who blocks, what each needs to see.',
+    example: '<strong>You say:</strong> "use promotion case builder skill  -  I want to build my case for moving from SFE to APM."<br><br><strong>Output:</strong> Gap analysis against APM expectations. Impact ledger framing your CMS automation work as "reduced content ops time by ~40%, affecting 3 teams." Scope narrative showing PM-level decisions you already made. Sponsor map: who at AESL needs to see this framing.',
+    toggle: 'use promotion case builder skill' },
+
+  { id: 'cxo', cat: 'content', name: 'cxo-communicator',
+    short: 'Draft executive communication: BLUF structure, one-screen rule, clean asks with deadlines.',
+    what: 'Structure: BLUF in the first 2 lines (the ask or decision up front), one-screen rule (entire message works on a phone), max 3 options with cost/risk/timeline per option, 2 pre-empted objections answered inline, clean ask with a specific date and single owner. Situational modes: bad news (fact, impact, containment, decision needed), escalation (frame as decision-support), vendor outreach (reframe as intelligence-sharing).',
+    example: '<strong>You say:</strong> "use CXO communicator skill  -  I need to email my VP about using AI tooling for content ops."<br><br><strong>Output:</strong> Subject: Proposal: AI-assisted content pipeline  -  decision needed by Friday. BLUF: requesting approval for Playwright + Claude pipeline to reduce content deployment time from 4 hours to 45 minutes. Option 1 (recommended): pilot on ANTHE landing pages. Cost: 2 dev days. Ask: your approval by Friday.',
+    toggle: 'use CXO communicator skill' },
+
+  { id: 'linkedin', cat: 'content', name: 'linkedin-voice',
+    short: 'Build LinkedIn personal brand: hook-driven posts, non-corporate voice, comment strategy.',
+    what: 'Hook line carries the post (all mobile users see pre-fold): specific tension, number, or contrarian claim. Best formats: lesson-from-a-real-decision (situation → what I chose → what happened → principle), teardown/observation, honest-mistake post. Rules: 1-2 sentence paragraphs, 0-3 hashtags max, ends with a genuine question or clean stop. Comment strategy: 5 thoughtful comments/day on relevant posts compounds reach faster than posting more.',
+    example: '<strong>You say:</strong> "use linkedin voice skill  -  I want to post about what I learned from building the Blinkit discovery engine."<br><br><strong>Output:</strong> Hook: "I analyzed 4,000 Blinkit reviews with AI. Then I checked my own work manually. The AI was wrong 19% of the time." Then: what happened, what I found, the principle about always validating AI output yourself. Two alternative hook options. No em dashes, no corporate language.',
+    toggle: 'use linkedin voice skill' },
+
+  { id: 'pm-hiring', cat: 'pm', name: 'pm-hiring-assessor',
+    short: 'Design PM interview loops. Reverse-engineer it to understand what interviewers look for in you.',
+    what: 'Loop design: 4 signals  -  product sense (problem-framing before solutions), execution/analytics (metric drop diagnosis), drive/ownership (behavioral with follow-up ladders 3 deep), team calibration. Assessment rubric 1-5 per signal. Distinguishes coachable gaps (framework polish) from structural gaps (no user empathy, blame patterns). Anti-bias checks: pedigree halo, fluency-vs-substance separation.',
+    example: '<strong>Reverse use:</strong> "use PM hiring assessor skill  -  what are APM interviewers actually looking for in product sense interviews?"<br><br><strong>Output:</strong> They score problem-framing before solutions. Most candidates jump to features. The signal is: did you ask who the specific user is before proposing anything? Did you name the workaround? Did you prioritize one segment or try to serve all? Score 1-5 rubric you can self-assess against.',
+    toggle: 'use PM hiring assessor skill' },
+
+  { id: 'naval', cat: 'personal', name: 'naval-mentor',
+    short: 'Apply Naval Ravikant\'s frameworks to career and venture decisions: leverage, compounding, specific knowledge.',
+    what: 'Decision filter: (1) compounding test  -  does this compound (equity, audience, skill) or reset to zero monthly, (2) leverage audit  -  which of the 4 leverages does it use (labor, capital, code, media), (3) specific knowledge fit  -  is this on your genuine edge, (4) permissionless check  -  does it need someone\'s approval, (5) long-term-people test. Anti-patterns called out by name: renting out judgment cheaply, status-seeking disguised as strategy, one more credential loops.',
+    example: '<strong>You say:</strong> "use naval mentor skill  -  should I take a freelance PM consulting project for ₹80k or spend that time on my APM job hunt?"<br><br><strong>Output:</strong> Consulting is labor leverage at a fixed rate  -  it resets monthly. APM job hunt uses code + media leverage if you document your work publicly. The ₹80k is the visible payment; the invisible cost is 3 weeks of compounding toward a role that changes your trajectory. Recommendation: APM hunt unless the consulting is in your specific knowledge edge.',
+    toggle: 'use naval mentor skill' },
+
+  { id: 'inner', cat: 'personal', name: 'inner-work',
+    short: 'Grounded reflection partner using Osho and Sadhguru for stress, anxiety, and decision paralysis.',
+    what: 'Separates the situation (tactical, solvable) from the suffering about the situation (internal). Witnessing prompt: observe the emotion as an object. Desire examination (Osho): what is the desire underneath  -  recognition, security, freedom? Responsibility frame (Sadhguru): what is in response-range vs not. Ends with one concrete next action and one practice (10-minute sit, walk, or journaling prompt). Never spiritualizes away a real tactical problem.',
+    example: '<strong>You say:</strong> "use inner work skill  -  I\'m anxious about my NextLeap deadline and feeling like I\'m behind everyone."<br><br><strong>Output:</strong> Separates the deadline (tactical: here\'s the actual remaining work) from the comparison anxiety (internal: what desire is underneath  -  recognition, fear of missing out). Witnessing: where does the anxiety sit in your body. Returns to one action and one practice.',
+    toggle: 'use inner work skill' },
+
+  { id: 'negotiator', cat: 'ops', name: 'negotiator',
+    short: 'Prepare negotiations: BATNA both ways, concession ladder, anchor plan, exact opening lines.',
+    what: 'Prep sequence: (1) decompose their number into line items, find the 1-2 carrying most of the value, (2) BATNA both ways  -  your real alternatives AND theirs, (3) interests behind positions  -  what does the counterparty actually need that costs you little, (4) concession ladder  -  3 gives in order of increasing pain, each traded (never free) for a specific get, (5) anchor plan. In-conversation moves: calibrated questions, silence after anchors, deadline skepticism, if-then packaging. Output: one-page negotiation brief.',
+    example: '<strong>You say:</strong> "use negotiator skill  -  I have an APM offer at ₹14L and the market rate is ₹17-19L."<br><br><strong>Output:</strong> Their BATNA: they\'re already at offer stage, re-hiring costs 3 months. Your BATNA: AESL baseline + NextLeap certification timing. Anchor: ₹19L with the justification. Concession ladder: 1st give = agree on ₹19L, 2nd give = flexible joining, 3rd give = ₹17.5L with performance review at 6 months. Opening line: "I\'m very interested. Before I decide, can you help me understand the band for this role?"',
+    toggle: 'use negotiator skill' },
+
+  { id: 'pricing', cat: 'strategy', name: 'pricing-strategist',
+    short: 'Set and restructure pricing: cost floor, competitor map, value ceiling, India price architecture.',
+    what: 'Three-lens triangulation: cost floor (full landed cost + channel take-rates + returns), competitor map (price-feature scatter including the do-nothing option), value ceiling (what the outcome is worth to the buyer with their own math shown). India calibration: psychological price points, GST-inclusive MRP, EMI-affordability framing above ₹10k, channel-price coherence. Tier design: 3 tiers, middle-anchored, each fence based on real usage difference.',
+    example: '<strong>You say:</strong> "use pricing strategist skill  -  I want to launch a PM mentorship service at what price?"<br><br><strong>Output:</strong> Cost floor: your time at your APM-equivalent hourly rate. Competitor map: 1:1 PM mentors on Topmate ₹500-2500/session, cohort programs ₹15-40k. Value ceiling: student gets APM interview access worth ₹12-20L salary premium. Recommended: ₹1500/session or ₹8999 for a 6-session package (middle anchor at ₹1500, decoy at ₹2000).',
+    toggle: 'use pricing strategist skill' },
+
+  { id: 'content-engine', cat: 'content', name: 'content-engine',
+    short: 'Produce long-form content: articles, guides, video scripts, newsletters. Angle-first, strong voice.',
+    what: 'Angle before draft: every piece needs a specific claim  -  "guide to X" is a topic, "why X number misleads you and the 2 things that actually matter" is an angle. Structure: promise-driven intro (what you can do after), scannable H2s that work as standalone outline, evidence per claim, one honest limitation (credibility multiplier), specific next-step close. Voice: sharp practitioner talking to a peer. Repurposing tree: every pillar maps to 3 LinkedIn posts, 1 carousel, 1 short video script.',
+    example: '<strong>You say:</strong> "use content engine skill  -  write about my experience building the Blinkit discovery engine."<br><br><strong>Output:</strong> Angle: "I let AI analyze 4,000 app reviews. Here\'s where it was right, where it was wrong, and what that tells PMs about AI-assisted research." 1,400-word draft. Promise-driven intro. Evidence per claim from your actual data. Honest limitation: Play Store reviews skew to extremes. Repurposing tree: 3 LinkedIn post angles.',
+    toggle: 'use content engine skill' },
+
+  { id: 'conversion', cat: 'content', name: 'conversion-copywriter',
+    short: 'Write conversion copy for landing pages, emails, ads. Voice-of-customer first, India-market calibration.',
+    what: 'Voice-of-customer first: mines reviews and survey verbatims for exact words customers use. Message hierarchy: one primary goal per page, one dominant message, one CTA. Landing page structure: headline (clearest benefit + differentiator), social proof above fold if strong, objections answered in sequence (price → trust → effort → risk). India calibration: price-anchoring norms, COD/warranty/BIS trust markers, vernacular-adaptability of key lines.',
+    example: '<strong>You say:</strong> "use conversion copywriter skill  -  write a landing page headline for the Blinkit Mission Baskets feature."<br><br><strong>Output:</strong> Primary: "Tell us the occasion. We\'ll build the cart." Alternative 1: "What\'s the plan? Blinkit builds the basket." Alternative 2: "Sunday breakfast for 4. Here\'s everything you need, from categories you\'ve never tried." Persuasion logic annotated for each.',
+    toggle: 'use conversion copywriter skill' },
+
+  { id: 'claude-ops', cat: 'tech', name: 'claude-ops',
+    short: 'Write and refine Claude skills, project instructions, master prompts, and agent workflows.',
+    what: 'Skill-writing standards: frontmatter with trigger-verbose description (undertriggering is the default failure), body under 500 lines with numbered workflow steps, one skill one job. Project instructions: 300-word cap, behavior vs knowledge file separation. Prompt refinement: diagnoses failures by category (missing context, ambiguous success criteria, format underspecification, conflicting instructions). The adversary rule: any decision-support prompt must instruct Claude to challenge, not validate.',
+    example: '<strong>You say:</strong> "use claude ops skill  -  my skill-discovery skill is not triggering when I want it to."<br><br><strong>Output:</strong> Diagnosis: the description trigger phrases are too narrow. Recommended fix: add 5 more trigger phrases to the frontmatter description covering how you actually phrase the request. Shows before/after. Provides 3 test prompts to verify triggering works.',
+    toggle: 'use claude ops skill' },
+
+  { id: 'ui-critic', cat: 'tech', name: 'ui-critic',
+    short: 'Critique app and web UI: five-second test, user-state coverage, hierarchy, India-device reality.',
+    what: '6-part critique: (1) five-second test  -  what does this screen think its one job is, (2) user-state coverage  -  new/empty/loading/error/partial/power states (most agencies only design happy state), (3) hierarchy audit  -  one primary action per screen, card-sprawl flag, thumb-zone placement, (4) India-device reality  -  mid-range Android performance, one-hand reach, outdoor contrast, (5) audience calibration  -  teen/student product considerations, (6) verdict: 3 things working, top-5 issues ranked by user impact, one structural question.',
+    example: '<strong>You say:</strong> "use UI critic skill  -  here\'s a screenshot of the Blinkit search results page."<br><br><strong>Output:</strong> Five-second test: this screen is trying to do 3 jobs (search, discover, reorder)  -  pick one. User states: loading state with skeletons is fine, but error state shows a generic message. Top issue: the primary CTA (Add to cart) is in the bottom-right corner  -  hardest thumb zone on a right-handed user on a 6.5 inch screen.',
+    toggle: 'use UI critic skill' },
+
+  { id: 'lovable', cat: 'tech', name: 'lovable-builder',
+    short: 'Lovable + Claude + Supabase + n8n build workflow for apps and internal tools.',
+    what: '5 phases that must not be skipped: (1) discovery  -  user roles, states, and flows on paper first, (2) design system tokens before any UI prompt, (3) schema and backend BEFORE any UI (Supabase tables, RLS, n8n owns async), (4) one dense master prompt with context, design system, schema reference, screen list, and out-of-scope list, (5) iteration log  -  if 2 consecutive prompts fight the tool, stop and restructure. Solo-operator constraints: boring stack over clever, nothing needing weekly maintenance.',
+    example: '<strong>You say:</strong> "use lovable builder skill  -  I want to build a tool that lets me paste CMS content and auto-formats it for Drupal."<br><br><strong>Output:</strong> Phase 1: map the 3 user flows first. Phase 2: minimal design tokens. Phase 3: Supabase schema for content history, n8n for the Claude formatting webhook. Phase 4: the master prompt for Lovable. Phase 5: log template. Solo-operator note: no auth needed for personal tool, use session storage.',
+    toggle: 'use lovable builder skill' },
+
+  { id: 'supabase', cat: 'tech', name: 'supabase-architect',
+    short: 'Design Supabase schemas, RLS policies, and auth flows.',
+    what: 'Designs normalized schemas with proper foreign keys and indexes. Writes Row Level Security policies in SQL with exact syntax. Auth flows: Supabase Auth with email/magic link/OAuth, session handling, JWT claims for role-based access. Output: schema SQL + RLS policy SQL + auth flow diagram + one note on what breaks first at scale.',
+    example: '<strong>You say:</strong> "use supabase architect skill  -  design the schema for my content automation tool."<br><br><strong>Output:</strong> Tables: content_batches (id, source_url, status, created_at), content_items (id, batch_id, raw_content, formatted_content, cms_status). RLS: only authenticated user can read/write their own batches. Auth: magic link because it\'s a personal tool. Scale note: add index on batch_id when items table exceeds 10k rows.',
+    toggle: 'use supabase architect skill' },
+
+  { id: 'n8n', cat: 'tech', name: 'n8n-automator',
+    short: 'Design and debug n8n automation workflows: email ingestion, reconciliation, Sheets sync, webhooks.',
+    what: 'Designs node-by-node n8n workflow diagrams with exact node types and configuration. Handles email triggers (Gmail node), webhook triggers, HTTP Request nodes for API calls, Google Sheets read/write, conditional logic (IF node), error handling. Debug mode: reads error messages and identifies which node is failing and why. Output: workflow JSON or step-by-step node configuration.',
+    example: '<strong>You say:</strong> "use n8n automator skill  -  automate: when a Blinkit review is scraped, send it to Claude for classification, then log it in Google Sheets."<br><br><strong>Output:</strong> 5-node workflow: Schedule Trigger (every 6 hours) → HTTP Request (scraper API) → Code node (parse response) → HTTP Request (Claude API) → Google Sheets (append row). Configuration for each node. Error handling: add Error Trigger node to notify you on Slack if any step fails.',
+    toggle: 'use n8n automator skill' },
+
+  { id: 'app-security', cat: 'tech', name: 'app-security-reviewer',
+    short: 'Security review for low-code, no-code, and web apps handling real user data.',
+    what: 'Checks: auth (no anonymous access to user data, JWT stored correctly, session expiry), RLS policies (tested as actual user role, not admin), API key exposure (env vars not in client bundle), input validation (SQL injection via Supabase raw queries, XSS in rendered content), data minimization (not storing what you don\'t need). Output: prioritized findings with H/M/L severity and exact fix per finding.',
+    example: '<strong>You say:</strong> "use app security reviewer skill  -  review my Lovable + Supabase content tool before I share it with my team."<br><br><strong>Output:</strong> HIGH: your Supabase anon key is in the client bundle  -  any user can extract it and query your database directly. Fix: move all Supabase calls to a serverless function. MEDIUM: no rate limiting on your Claude API endpoint. LOW: form inputs not sanitized before storage.',
+    toggle: 'use app security reviewer skill' },
+
+  { id: 'fin-technofunda', cat: 'finance', name: 'fin-technofunda-india',
+    short: 'Analyze Indian stocks using Techno-Funda method: fundamentals gate the watchlist, technicals time the entry.',
+    what: 'Two gates: Gate 1 Fundamentals (fail = stop, no technical look)  -  sales + PAT growth consistency over 3Y/5Y, ROCE > 15%, debt trends, promoter holding/pledging, cash conversion CFO/PAT, valuation vs own band and peers. Gate 2 Technicals  -  trend structure (HH/HL), price vs 50/200 DMA, volume confirmation, relative strength, stage analysis. Output: verdict first (Buy/Add/Hold/Trim/Avoid + conviction 1-5), funda scorecard, techno read, position-size suggestion, invalidation level.',
+    example: '<strong>You say:</strong> "use fin technofunda india skill  -  analyze CDSL."<br><br><strong>Output:</strong> Gate 1: Revenue CAGR 22% (5Y), ROCE 42%, zero debt, promoter holding stable, CFO/PAT 1.1x  -  passes all fundamentals. Gate 2: Currently in distribution stage, trading below 200 DMA. Verdict: Hold existing, no new addition until price reclaims 200 DMA with volume. Invalidation: closes below ₹1,050.',
+    toggle: 'use fin technofunda india skill' },
+
+  { id: 'india-screener', cat: 'finance', name: 'india-screener',
+    short: 'Build and interpret stock screens for Indian markets using screener.in and Chartink.',
+    what: 'Build mode: translates plain-English criteria into exact screener.in query syntax with correct field names. Canned screens: techno-funda momentum, quality compounders, turnaround, dividend + value, 52-week-high breakout with fundamentals gate. Interpret mode: takes pasted results, applies Gate 1 fundamentals filter, outputs ranked shortlist (max 8) with one-line thesis each, reject pile with reasons. A screen is a hypothesis, not a buy list.',
+    example: '<strong>You say:</strong> "use india screener skill  -  find quality midcap compounders for my watchlist."<br><br><strong>Output:</strong> screener.in query: Return on capital employed > 20 AND Debt to equity < 0.3 AND Sales growth 3Years > 15 AND Market Capitalization > 5000 AND Market Capitalization < 50000. Plus Chartink scan for RS > Nifty Midcap 150. Why each clause exists and what it wrongly excludes.',
+    toggle: 'use india screener skill' },
+
+  { id: 'mf', cat: 'finance', name: 'mutual-fund-analyst',
+    short: 'Evaluate Indian mutual funds: SIP planning, category selection, overlap analysis, direct vs regular.',
+    what: 'Evaluation: category first (is this category needed given existing holdings?), rolling 3Y/5Y returns vs category and index (not point-to-point), downside capture, manager tenure, expense ratio (quantifies regular-plan drag over 10Y), portfolio overlap %. Index-first default: active funds must justify with persistent rolling alpha net of fees. Output: Keep/Add/Switch/Exit per fund, consolidation plan to 6-10 total funds target, SIP mapping.',
+    example: '<strong>You say:</strong> "use mutual fund analyst skill  -  should I add Parag Parikh Flexi Cap to my portfolio?"<br><br><strong>Output:</strong> Rolling 3Y alpha vs Nifty 500: +4.2% net of fees (persistent, not one-year wonder). Downside capture: 0.78 (loses less in downturns). Overlap with your existing flexi cap: 34% (low, adds value). Verdict: Add, up to 15% of equity allocation. But check if you need another flexi cap given your existing holdings.',
+    toggle: 'use mutual fund analyst skill' },
+
+  { id: 'portfolio', cat: 'finance', name: 'portfolio-reviewer',
+    short: 'Structured health checks on multi-asset Indian portfolio: allocation, concentration, quality audit.',
+    what: 'Checklist run in order: (1) allocation map vs stated target, (2) concentration  -  top-5 holdings %, single-stock >8% flag, sector >25% flag, hidden MF-stock overlap, (3) quality audit  -  each direct holding through funda gate, tagged Core/Satellite/Zombie, (4) performance attribution  -  allocation vs selection vs currency, benchmark vs Nifty 50 TRI and S&P 500 INR, (5) action list  -  max 5 actions, sequenced, each with tax note (LTCG harvesting, exit loads). "Do nothing" is a valid output.',
+    example: '<strong>You say:</strong> "use portfolio reviewer skill  -  here are my current holdings across direct equity, MFs, and US stocks."<br><br><strong>Output:</strong> Allocation: you\'re 78% equity vs your stated 60% target  -  rebalancing trigger. Concentration: HDFC Bank appears in 4 of your 6 MFs plus direct equity (effective 18% exposure). Zombie tag: one mid-cap stock where the thesis broke 2 quarters ago. Action list: 3 moves with LTCG windows noted.',
+    toggle: 'use portfolio reviewer skill' },
+
+  { id: 'us-stocks', cat: 'finance', name: 'us-stock-analyst',
+    short: 'Analyze US stocks and ETFs for an India-resident investor.',
+    what: 'Covers: fundamental analysis (revenue growth, margins, moat assessment), valuation (P/E, P/S, DCF directional), competitive positioning, India-specific considerations (LRS $250k limit, PFIC rules for ETFs, currency risk, DTAA benefit on dividends). ETF analysis: expense ratio, tracking error, tax treatment under India rules. Output: verdict with conviction level, bear case, currency-adjusted return scenario, what to monitor quarterly.',
+    example: '<strong>You say:</strong> "use US stock analyst skill  -  is QQQ a good addition to my portfolio?"<br><br><strong>Output:</strong> QQQ is a PFIC under Indian tax rules  -  gains taxed as income, not capital gains. This changes the math significantly at your tax bracket. Alternative: consider NASDAQ ETF via Indian mutual funds (Mirae Asset NYSE FANG+, Motilal Oswal Nasdaq 100)  -  same exposure, Indian tax treatment, no LRS required.',
+    toggle: 'use US stock analyst skill' },
+
+  { id: 'tax', cat: 'finance', name: 'india-tax-optimizer',
+    short: 'Optimize investment and business taxation for an Indian resident with equity, MF, US stocks.',
+    what: 'Covers: LTCG harvesting (book gains up to ₹1.25L tax-free, rebuy), STCG vs LTCG holding period optimization, SIP redemption sequencing (FIFO), new tax regime vs old regime comparison for your salary + freelance income, Section 54F for property, advance tax calculation to avoid interest. Flags: PFIC rules for US ETFs, TDS on US dividends, Form 67 for foreign tax credit.',
+    example: '<strong>You say:</strong> "use india tax optimizer skill  -  I have ₹2L unrealized LTCG in my equity portfolio. What should I do before March 31?"<br><br><strong>Output:</strong> Book ₹1.25L of gains tax-free (this financial year). Rebuy the same stocks  -  you reset the cost basis. The remaining ₹75k  -  hold through April 1 to qualify for next year\'s ₹1.25L exemption. Net tax saved vs booking all at once: approximately ₹11,250 at 15% LTCG rate.',
+    toggle: 'use india tax optimizer skill' },
+
+  { id: 'fin-model', cat: 'finance', name: 'financial-model-builder',
+    short: 'Build venture and project financial models in Excel: unit economics, landed-cost models.',
+    what: 'D2C unit economics: CAC, LTV, payback period, contribution margin after returns and marketplace fees. Landed-cost model: factory price + freight + customs + BIS certification + last-mile. P&L projection: 3-year monthly model with growth assumptions exposed as inputs. SaaS model: ARR bridge, churn, expansion revenue, Rule of 40. Output: Excel file with linked sheets, assumption dashboard, sensitivity table on 2 key variables.',
+    example: '<strong>You say:</strong> "use financial model builder skill  -  I want to understand if the Libero content tool can become a paid product."<br><br><strong>Output:</strong> SaaS unit economics: if you charge ₹999/month, need 50 paying users to cover Claude API costs. LTV at 12-month average: ₹11,988. CAC via LinkedIn content: estimated ₹200 if 2% of followers convert (organic). Payback: 1 month. Rule of 40 at 50 users: 40% growth + margin = feasible.',
+    toggle: 'use financial model builder skill' },
+
+  { id: 'cro', cat: 'ops', name: 'cro-auditor',
+    short: 'Audit pages and funnels for conversion: clarity, friction, anxiety reducers, prioritized fix list.',
+    what: '5-dimension audit: (1) clarity  -  5-second test, message-market match, (2) friction  -  form fields vs actual need, steps to complete, page speed on mid-range mobile, forced account creation, UPI/COD gaps on Indian checkout, (3) anxiety reducers  -  trust marks near CTA, price transparency, (4) motivation amplifiers  -  social proof specificity, urgency honesty (fake scarcity flagged), (5) attention flow  -  where the eye goes vs where it should. Output: prioritized fix list with expected impact H/M/L, effort H/M/L, and test-vs-just-ship verdict.',
+    example: '<strong>You say:</strong> "use CRO auditor skill  -  why is my landing page not converting at Aakash?"<br><br><strong>Output:</strong> HIGH impact, LOW effort: your headline says "Comprehensive Exam Preparation"  -  no student in the history of school has used that phrase. Change to what they actually search. HIGH impact, MEDIUM effort: no social proof above the fold. MEDIUM: CTA says "Submit"  -  change to "Get Free Study Plan". Quick wins section: 3 changes to ship this week without A/B testing.',
+    toggle: 'use CRO auditor skill' },
+
+  { id: 'seo', cat: 'content', name: 'seo-geo-optimizer',
+    short: 'Optimize for Google search and AI answer engines (ChatGPT, Perplexity, Claude).',
+    what: 'Covers: traditional SEO (keyword research, title tags, meta descriptions, internal linking, Core Web Vitals), GEO (Generative Engine Optimization  -  how to get cited in AI answers: answer questions directly, use structured data, cite primary sources, ensure entity disambiguation). Content structure for AI citation: direct answer in first paragraph, structured with H2/H3, statistics with sources, FAQ schema. Output: page-level SEO brief with target keywords, title formula, meta, and GEO checklist.',
+    example: '<strong>You say:</strong> "use SEO GEO optimizer skill  -  I\'m writing an article about AI in edtech for Medium."<br><br><strong>Output:</strong> Target keyword: "AI personalized learning India" (2,400 monthly searches, low competition). Title formula: "How AI Is Changing Learning for 50 Million Indian Students (And What\'s Actually Working)". First paragraph should directly answer: what is AI doing in Indian edtech right now. GEO: cite NCERT data, link to a primary research paper, add FAQ section with direct answers for Perplexity indexing.',
+    toggle: 'use SEO GEO optimizer skill' },
+
+  { id: 'lifecycle', cat: 'content', name: 'lifecycle-crm-marketer',
+    short: 'Design lifecycle and CRM marketing journeys across email, push, and SMS.',
+    what: 'Designs user journey maps by lifecycle stage (new/active/at-risk/churned). Segmentation: behavioral triggers (last active date, purchase count, category), not just demographics. Email: subject line formula, send time by segment, unsubscribe rate as a health metric. Push: frequency caps to prevent fatigue, opt-in timing (not on first launch), deep linking to specific screens. SMS: only for transactional or high-urgency (abandoned cart >₹2000). Output: journey map + trigger logic + copy for each touchpoint.',
+    example: '<strong>You say:</strong> "use lifecycle CRM marketer skill  -  design a re-engagement journey for Blinkit users who haven\'t ordered in 21 days."<br><br><strong>Output:</strong> Day 21: Push  -  "Your usual oats are running low 👀" (personalized to last order). Day 24: Email  -  "Here\'s what you\'re missing" (category highlights + free delivery offer). Day 28: SMS  -  "₹50 off your next order, expires in 24 hours" (only for high LTV segment). No contact for low LTV: they churn for a reason.',
+    toggle: 'use lifecycle CRM marketer skill' },
+
+  { id: 'logo', cat: 'content', name: 'logo-brand-designer',
+    short: 'Create logo directions and brand identity systems: designer-ready briefs to visual direction.',
+    what: 'Brand discovery questions: what 3 words should the brand own, who is the exact customer, what brands do they love (adjacent category), what is the one feeling the logo should trigger. Direction output: 3 distinct logo directions (word mark, lettermark, or combination mark), each with: the design decision and why, color rationale, typography pairing, what it will and won\'t work for. Output is a designer-ready brief, not a final logo (flags this clearly).',
+    example: '<strong>You say:</strong> "use logo brand designer skill  -  I\'m building a personal brand as a PM+engineer."<br><br><strong>Output:</strong> Direction 1: Wordmark in a geometric sans  -  communicates precision, works well at small sizes in LinkedIn profile photo. Direction 2: Lettermark with a hidden double meaning in the initials. Direction 3: Abstract mark suggesting a signal or connection. Rationale for each. Typography pairings. What not to do: no gradient, no 3D effect, no abstract "swoosh"  -  they read as early 2000s tech.',
+    toggle: 'use logo brand designer skill' },
+
+  { id: 'ad-creative', cat: 'content', name: 'ad-creative-studio',
+    short: 'Generate and iterate paid ad creatives for Meta, Instagram, Google Search, PMax, YouTube.',
+    what: 'Platform-specific output: Meta/Instagram  -  hook in first 3 seconds (video) or first line (static), aspect ratios, text overlay limits, CTA placement. Google Search  -  headline character counts (30), keyword insertion, RSA pin strategy, description extensions. YouTube  -  skip-proof first 5 seconds, brand recall in first 10. Creative testing matrix: hooks × offers × audiences. Output: copy for 3 creative variations per platform with rationale.',
+    example: '<strong>You say:</strong> "use ad creative studio skill  -  Meta ads for Aakash ANTHE scholarship test."<br><br><strong>Output:</strong> Hook 1 (fear): "Only 1 in 8 students who attempt ANTHE qualify for the scholarship. Are you ready?" Hook 2 (social proof): "47,000 students have already registered. Join them." Hook 3 (deadline): "ANTHE closes in 6 days. Your scholarship window is closing." CTA: "Check Your Eligibility" outperforms "Register Now" by 23% in education vertical.',
+    toggle: 'use ad creative studio skill' },
+
+  { id: 'd2c', cat: 'ops', name: 'd2c-launch-planner',
+    short: 'Plan end-to-end D2C product launches in India: channel strategy, launch sequencing, GTM.',
+    what: 'Launch phases: pre-launch (waitlist, content seeding, influencer brief, operational readiness checklist), launch week (sequenced channel activation order, pricing anchor establishment, ORM monitoring), post-launch (first 30-day retention hooks, review velocity, return rate monitoring). Channel selection matrix: D2C website vs marketplace vs social commerce vs quick commerce  -  based on margin, CAC, and brand control tradeoffs. Output: week-by-week launch calendar with channel-specific actions.',
+    example: '<strong>You say:</strong> "use D2C launch planner skill  -  I\'m launching a supplement brand on Amazon.in and my own site."<br><br><strong>Output:</strong> Week 1: soft launch on own site only (control the narrative, collect first reviews). Week 3: activate Amazon, use own-site reviews in A+ content. Week 6: quick commerce pilot on Blinkit (high-intent buyer, impulse-friendly category). What not to do: don\'t launch on 5 channels simultaneously  -  you\'ll have split attention and no learnings.',
+    toggle: 'use D2C launch planner skill' },
+
+  { id: 'marketplace', cat: 'ops', name: 'marketplace-listing-optimizer',
+    short: 'Optimize Amazon.in and Flipkart listings: titles, images, A+ content, keywords.',
+    what: 'Title formula: brand + product type + key benefit + spec + variant. Keyword strategy: seed keywords in title, long-tail in bullet points, backend keywords for search rank. Image strategy: hero (white background, fills 85% of frame), lifestyle (in-use scenario), feature callouts (text on image), comparison chart. A+ content: tells a brand story, not a spec sheet. Review velocity: early reviewer program timing, follow-up email sequence (within Amazon ToS). Output: complete listing copy + image brief.',
+    example: '<strong>You say:</strong> "use marketplace listing optimizer skill  -  optimize my air purifier listing on Amazon.in."<br><br><strong>Output:</strong> Current title: "Air Purifier 400sqft" (3 keywords, no benefit). Optimized: "Brand Air Purifier for Home | HEPA Filter | Covers 400 sq ft | Removes 99.97% Dust, Pollen, PM2.5 | For Bedroom, Living Room" (14 keywords, benefit-led). Bullet point 1 rewrite: from "HEPA filter included" to "Breathe cleaner air in 30 minutes  -  our H13 True HEPA captures particles 300x smaller than a human hair."',
+    toggle: 'use marketplace listing optimizer skill' },
+
+  { id: 'packaging', cat: 'ops', name: 'packaging-label-designer',
+    short: 'Design D2C product packaging and India-mandatory labeling (FSSAI, BIS, MRP, country of origin).',
+    what: 'Packaging design brief: unboxing experience hierarchy (what the customer sees first, second, third), brand story placement, sustainability messaging authenticity check. India-mandatory label elements: FSSAI license number (food), BIS certification (electronics), MRP with GST-inclusive price, net content/weight, batch number, manufacturing date, country of origin, customer care details. Output: packaging brief + mandatory label specification checklist.',
+    example: '<strong>You say:</strong> "use packaging label designer skill  -  I\'m importing a supplement from abroad, what do I need on the Indian label?"<br><br><strong>Output:</strong> Mandatory: FSSAI import license number, net weight in grams, MRP in ₹ (inclusive of all taxes), country of origin, importer name and address, best before date, batch number. Optional but recommended: English + Hindi for primary label copy, QR code to COA (certificate of analysis) for trust. Sticker format: 70mm x 100mm minimum for a 100g container.',
+    toggle: 'use packaging label designer skill' },
+
+  { id: 'retail', cat: 'ops', name: 'retail-ops-analyst',
+    short: 'Analyze and improve physical retail store operations: sales analytics, inventory, staff performance.',
+    what: 'Metrics: sales per square foot (benchmark vs category average), conversion rate (footfall to purchase), average transaction value, stock turn ratio, shrinkage rate. Diagnosis: slow-moving SKU identification, planogram effectiveness, staff-to-sales ratio, peak hour staffing optimization. Output: store-level scorecard with ranked improvement actions, each sized by expected revenue impact.',
+    example: '<strong>You say:</strong> "use retail ops analyst skill  -  my kirana-format store has high footfall but low conversion."<br><br><strong>Output:</strong> Low conversion with high footfall = visibility or pricing problem, not a traffic problem. Check: are fast-moving items in the blind spot? Is pricing signage present on all items (Indian customers abandon without visible price)? Is the checkout process creating a perception of long wait? Measurement: add a simple clicker count at entry + POS data to get actual conversion rate by day and hour.',
+    toggle: 'use retail ops analyst skill' },
+
+  { id: 'vendor-eval', cat: 'ops', name: 'vendor-evaluator',
+    short: 'Structured vendor and platform evaluations and bake-offs.',
+    what: 'Evaluation framework: (1) must-have vs nice-to-have requirements separation, (2) scoring matrix with weighted criteria (technical fit, pricing, support, roadmap, integration), (3) reference check questions, (4) POC design  -  what must the POC prove to be decisive, (5) contractual red flags. Anti-pattern: don\'t let the vendor with the best sales process win  -  separate demo quality from product quality. Output: scored comparison table + final recommendation with 2-line rationale + what would change the call.',
+    example: '<strong>You say:</strong> "use vendor evaluator skill  -  I\'m choosing between 3 CRM tools for AESL."<br><br><strong>Output:</strong> Must-haves for your context: India phone number support, WhatsApp integration (not optional for Indian B2C), API for Drupal integration, DPDPA compliance. Scoring matrix across 5 dimensions. POC design: each CRM must import 500 student records and trigger a WhatsApp message within 30 minutes. Red flag: long notice period for data export.',
+    toggle: 'use vendor evaluator skill' },
+
+  { id: 'vendor-sow', cat: 'ops', name: 'vendor-sow-negotiator',
+    short: 'Decompose and negotiate vendor Statements of Work, quotes, and renewal proposals.',
+    what: 'Decomposition: breaks SoW into deliverables vs activities, identifies what is and is not in scope, flags ambiguous acceptance criteria (the source of most disputes). Pricing decomposition: extracts rate cards, finds the 1-2 line items carrying most of the value, benchmarks against market. Negotiation: which terms to push (payment milestones, IP ownership, SLA penalties) vs which to concede (logo use, case study rights). Output: marked-up SoW with redline comments + negotiation brief.',
+    example: '<strong>You say:</strong> "use vendor SOW negotiator skill  -  here\'s a ₹12L agency SoW for our new campaign."<br><br><strong>Output:</strong> Scope gap: "content creation" is undefined  -  how many assets, in what formats? Flag this before signing. Price decomposition: 60% is in "strategy and creative" which has the most margin. Push: tie 40% of payment to delivery milestones, not calendar dates. Concede: let them use the work in their portfolio  -  it costs you nothing and matters to them.',
+    toggle: 'use vendor SOW negotiator skill' },
+
+  { id: 'contract', cat: 'ops', name: 'contract-review-india',
+    short: 'First-pass review of Indian commercial contracts: vendor MSAs, SoWs, employment offers.',
+    what: 'Checks: indemnification scope (who bears liability for what), IP ownership (especially important for any tech or content work), termination clause (notice period, with-cause vs without-cause), payment terms and late payment interest, governing law and jurisdiction, non-compete and non-solicitation scope and duration, data protection obligations under DPDPA. Output: red flags ranked by severity, suggested redlines, clauses to negotiate vs accept.',
+    example: '<strong>You say:</strong> "use contract review india skill  -  review this freelance PM consulting agreement before I sign."<br><br><strong>Output:</strong> RED FLAG: IP assignment clause gives the client ownership of all work created during the engagement period  -  including your NextLeap graduation project if the dates overlap. Negotiate: limit IP assignment to deliverables specifically listed in the SoW. MEDIUM: non-compete covers "any competing business" for 12 months  -  too broad. Narrow to named competitors.',
+    toggle: 'use contract review india skill' },
+
+  { id: 'partnership', cat: 'ops', name: 'partnership-franchise-reviewer',
+    short: 'Review franchise, distribution, agency, and partnership agreements.',
+    what: 'Franchise-specific: territory exclusivity (geographic scope, carve-outs for existing accounts), royalty structure (% of gross vs net, definition of net), marketing fund contributions (how spent, audit rights), renewal and exit terms (can you exit without buying out inventory?). Distribution: minimum purchase commitments, return policy, price protection. Agency: exclusivity scope, sub-agency rights, commission on renewals. Output: clause-by-clause review with negotiation priority.',
+    example: '<strong>You say:</strong> "use partnership franchise reviewer skill  -  I\'m signing a distribution agreement for a Chinese hardware product in India."<br><br><strong>Output:</strong> Critical: the minimum purchase commitment of ₹50L/year is structured as a take-or-pay  -  you owe ₹50L even if you sell nothing. Negotiate: replace with best-efforts clause in year 1, minimum only from year 2 with a lower threshold. Territory: "India" is the territory but the franchisor reserves the right to sell direct-to-consumer online  -  this undercuts you. Add: D2C carve-out must include a price floor.',
+    toggle: 'use partnership franchise reviewer skill' },
+
+  { id: 'bis', cat: 'ops', name: 'bis-import-compliance',
+    short: 'India import compliance for consumer electronics: BIS certification, import duty, FSSAI.',
+    what: 'BIS: which products require CRS (Compulsory Registration Scheme) certification, how to get it (testing lab selection, timeline 8-12 weeks, R-number format), what gets rejected at customs without it. Import duty: HSN code lookup, basic customs duty + IGST calculation, anti-dumping duty for specific China-origin products. Documents: Bill of Entry, COO (Certificate of Origin), technical documentation, test reports. Common mistakes and what they cost.',
+    example: '<strong>You say:</strong> "use BIS import compliance skill  -  I want to import wireless earbuds from China."<br><br><strong>Output:</strong> BIS CRS mandatory for wireless earbuds (IS 616 standard). Timeline: 8-12 weeks for testing + registration. Cost: approximately ₹1.5-2L for testing + BIS fees for a new model. Import duty: 20% BCD + 18% IGST on assessable value. Warning: customs holds shipments without BIS R-number  -  your goods sit at port accumulating demurrage. Do not ship before registration is confirmed.',
+    toggle: 'use BIS import compliance skill' },
+
+  { id: 'china', cat: 'ops', name: 'china-sourcing-manager',
+    short: 'China supplier sourcing: discovery on Alibaba/1688, vetting, MOQ negotiation, quality control.',
+    what: 'Discovery: Alibaba Gold Supplier vs Trade Assurance vs 1688 (domestic Chinese, lower price, language barrier). Vetting: factory audit checklist, sample order process, how to read Alibaba reviews (filter for non-5-star, look for "quality" keyword in reviews). MOQ negotiation: leverage: combining future orders, offering exclusivity on design, sharing tooling cost. QC: pre-shipment inspection (third-party), AQL sampling standard, common defect categories by product type.',
+    example: '<strong>You say:</strong> "use china sourcing manager skill  -  I want to source bamboo phone stands from China."<br><br><strong>Output:</strong> Search on Alibaba: "bamboo phone stand" + filter Trade Assurance + filter Verified Supplier. Red flags: suppliers with fewer than 50 reviews, response rate below 80%, no factory photos. MOQ: typical 500 units. Negotiation: ask for 100 units at 1.5x unit price to test market. QC checklist for bamboo: check for cracking, surface finish uniformity, hinge durability (if applicable). Third-party inspector in Shenzhen: approx $200 for a pre-shipment inspection.',
+    toggle: 'use china sourcing manager skill' },
+
+  { id: 'dpdpa', cat: 'ops', name: 'dpdpa-privacy-navigator',
+    short: 'Navigate India\'s DPDP Act and cross-border privacy for consumer products.',
+    what: 'DPDP Act 2023 requirements: consent notice language (plain language, specific purpose, no bundled consent), data fiduciary obligations, data principal rights (access, correction, erasure, grievance), significant data fiduciary obligations (for large platforms), cross-border transfer restrictions. Privacy policy audit: what must be in it vs what is legalese filler. Cookie consent: what India actually requires vs GDPR overcompliance. Output: compliance gap list + template consent notice language.',
+    example: '<strong>You say:</strong> "use DPDPA privacy navigator skill  -  what do I need to add to my Lovable app before I share it with users?"<br><br><strong>Output:</strong> Must have: privacy notice explaining what data you collect (email, usage), why (to provide the service), for how long. Consent: a single checkbox before first data collection  -  not pre-ticked. User rights: a way to request data deletion (even just an email address). What you don\'t need at this scale: a full DPO, DPIA, or GDPR-style cookie banner.',
+    toggle: 'use DPDPA privacy navigator skill' },
+
+  { id: 'solar', cat: 'ops', name: 'solar-business-toolkit',
+    short: 'Support a rooftop solar EPC business: proposals, subsidy navigation, load calculation.',
+    what: 'Proposal builder: site assessment checklist, system sizing (daily load × days ÷ peak sun hours × derating factor), component selection (panels, inverter, mounting structure), 25-year savings projection with electricity rate escalation. PM KUSUM + residential subsidy: eligibility, DISCOM registration process, subsidy amount by state, timeline to disbursement. Customer objections: common ones (roof damage, monsoon performance, maintenance) with evidence-based responses. Output: proposal template + subsidy eligibility checker.',
+    example: '<strong>You say:</strong> "use solar business toolkit skill  -  a customer has a 3BHK in Gurugram, monthly bill ₹4,500."<br><br><strong>Output:</strong> Load estimate: 3-3.5 kW system (assuming 6-7 units/day consumption). System cost: ₹1.8-2.2L installed. Haryana subsidy: ₹14,588 for residential up to 3 kW (MNRE scheme). Payback: 5.5 years after subsidy. 25-year savings: ₹8.2L (at 5% annual electricity rate increase). Roof requirement: 250 sq ft shadow-free.',
+    toggle: 'use solar business toolkit skill' },
+];
+
+const COMBOS = [
+  { n: '01', name: 'Decision Making', skills: ['use first principles solver skill', 'use adversary skill'],
+    desc: 'First principles strips the assumed solution and rebuilds from base facts. Adversary attacks the rebuilt solution before you commit. Together they cover both construction and destruction of an idea.',
+    outcome: 'A decision you can defend under pressure, not just one that felt right.',
+    usefor: 'Big calls, contracts, strategy pivots, resignations, vendor selection' },
+  { n: '02', name: 'PM Problem with Measurement', skills: ["use Libero's product mindset", 'use metrics architect skill'],
+    desc: 'Libero diagnoses the problem correctly before any prescription. Metrics architect designs the measurement system that tells you if the solution worked. Diagnosis without measurement is guessing.',
+    outcome: 'A problem framing and a metric system that actually measures what you care about.',
+    usefor: 'Growth problems, case studies, NextLeap submissions, APM interviews' },
+  { n: '03', name: 'Executive Presentation', skills: ['use deck designer skill', 'use CXO communicator skill'],
+    desc: 'Deck designer builds the narrative structure with assertion headlines. CXO communicator sharpens every word for senior eyes  -  BLUF structure, no throat-clearing, clean ask.',
+    outcome: 'A presentation whose titles alone tell the whole story, with language that respects the audience\'s time.',
+    usefor: 'Leadership reviews, investor decks, NextLeap mentor presentations' },
+  { n: '04', name: 'Research to Hypothesis', skills: ['use research synthesizer skill', 'use experiment designer skill'],
+    desc: 'Research synthesizer turns raw data or survey responses into ranked insights. Experiment designer turns those insights into testable bets with proper sample sizing and guardrails.',
+    outcome: 'A tested hypothesis with clear pass/fail criteria, not just an insight that sits in a document.',
+    usefor: 'Before building any new feature, validating a PM case study' },
+  { n: '05', name: 'Competitive Strategy', skills: ['use competitive teardown skill', 'use product strategist skill'],
+    desc: 'Teardown maps the competitive landscape with evidence. Product strategist uses that map to decide where to focus  -  not reacting to competitors, but concentrating force where they can\'t follow.',
+    outcome: 'A strategy grounded in competitive reality, with explicit non-goals that protect focus.',
+    usefor: 'Entering a new market, responding to a competitor move, annual planning' },
+  { n: '06', name: 'Content with Distribution', skills: ['use content engine skill', 'use linkedin voice skill', 'use SEO GEO optimizer skill'],
+    desc: 'Content engine writes a sharp long-form piece with a specific angle. LinkedIn voice adapts it into posts that fit the feed. SEO GEO makes the original findable on Google and citable by AI tools.',
+    outcome: 'One idea distributed across three surfaces, each optimized for how people find and consume it.',
+    usefor: 'Building PM personal brand while creating genuinely useful content' },
+  { n: '07', name: 'Salary Negotiation', skills: ['use promotion case builder skill', 'use negotiator skill'],
+    desc: 'Promotion case builds your impact narrative with Result → Scope → Attribution framing. Negotiator prepares your BATNA, concession ladder, and exact opening lines for the conversation.',
+    outcome: 'You walk in knowing your number, your floor, and your first sentence.',
+    usefor: 'Appraisal season, APM offer negotiation, freelance rate discussion' },
+  { n: '08', name: 'Learning a New Domain Fast', skills: ['use learning distiller skill', 'use first principles solver skill'],
+    desc: 'Learning distiller extracts the 5 load-bearing ideas from any book, video, or course and maps them to your actual context. First principles solver helps you apply those ideas to real problems rather than just knowing them.',
+    outcome: 'Domain knowledge you can actually use, not just summarize.',
+    usefor: 'Onboarding to a new industry, NextLeap coursework, APM interview prep' },
+];
+
+let activeCat = 'all';
+let searchQ = '';
+
+function renderFilters() {
+  const el = document.getElementById('filters');
+  el.innerHTML = CATS.map(c =>
+    `<button class="filter-btn${activeCat===c.id?' active':''}" onclick="setFilter('${c.id}')">${c.label}</button>`
+  ).join('');
+}
+
+function setFilter(id) {
+  activeCat = id;
+  renderFilters();
+  renderCards();
+}
+
+function renderCards() {
+  const q = searchQ.toLowerCase();
+  const filtered = SKILLS.filter(s => {
+    const catOk = activeCat === 'all' || s.cat === activeCat;
+    const searchOk = !q || s.name.toLowerCase().includes(q) || s.short.toLowerCase().includes(q) ||
+      s.what.toLowerCase().includes(q) || s.toggle.toLowerCase().includes(q);
+    return catOk && searchOk;
+  });
+
+  const combosSection = document.getElementById('combos-section');
+  combosSection.style.display = (activeCat === 'all' && !q) ? 'block' : 'none';
+
+  document.getElementById('count-bar').textContent = `${filtered.length} skill${filtered.length !== 1 ? 's' : ''} shown`;
+
+  const container = document.getElementById('cards-container');
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty">No skills match your search.</div>';
+    return;
+  }
+
+  if (activeCat !== 'all' || q) {
+    container.innerHTML = `<div class="grid">${filtered.map(cardHTML).join('')}</div>`;
+  } else {
+    const groups = {};
+    CATS.slice(1).forEach(c => { groups[c.id] = []; });
+    filtered.forEach(s => { if (groups[s.cat]) groups[s.cat].push(s); });
+    let html = '';
+    CATS.slice(1).forEach(c => {
+      if (groups[c.id] && groups[c.id].length) {
+        html += `<div class="section-label">${c.label}</div>`;
+        html += `<div class="grid">${groups[c.id].map(cardHTML).join('')}</div>`;
+      }
+    });
+    container.innerHTML = html;
+  }
+}
+
+function cardHTML(s) {
+  return `<div class="card cat-${s.cat}" onclick="openModal('${s.id}')">
+    <div class="card-top">
+      <div class="card-name">${s.name}</div>
+      <span class="cat-tag cat-${s.cat}">${catLabel(s.cat)}</span>
+    </div>
+    <div class="card-desc">${s.short}</div>
+    <div class="toggle-row">
+      <span class="toggle-text">${s.toggle}</span>
+      <button class="copy-btn" onclick="event.stopPropagation();copyToggle(this,'${s.toggle.replace(/'/g,'&apos;')}')">Copy</button>
+    </div>
+  </div>`;
+}
+
+function catLabel(c) {
+  const map = { discovery: 'Discovery', pm: 'PM', strategy: 'Strategy', content: 'Content', finance: 'Finance', tech: 'Tech', personal: 'Personal', ops: 'Operations' };
+  return map[c] || c;
+}
+
+function copyToggle(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+  });
+}
+
+function openModal(id) {
+  const s = SKILLS.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('modal-cat').innerHTML = `<span class="cat-tag cat-${s.cat}">${catLabel(s.cat)}</span>`;
+  document.getElementById('modal-name').textContent = s.name;
+  document.getElementById('modal-desc').textContent = s.short;
+  document.getElementById('modal-what').innerHTML = s.what;
+  document.getElementById('modal-example').innerHTML = s.example;
+  document.getElementById('modal-toggle').textContent = s.toggle;
+  const copyBtn = document.getElementById('modal-copy-btn');
+  copyBtn.textContent = 'Copy';
+  copyBtn.classList.remove('copied');
+  copyBtn.onclick = () => {
+    navigator.clipboard.writeText(s.toggle).then(() => {
+      copyBtn.textContent = 'Copied!';
+      copyBtn.classList.add('copied');
+      setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('copied'); }, 1500);
+    });
+  };
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-close').onclick = closeModal;
+document.getElementById('modal-overlay').onclick = function(e) {
+  if (e.target === this) closeModal();
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function renderCombos() {
+  document.getElementById('combos-grid').innerHTML = COMBOS.map(c => `
+    <div class="combo-card">
+      <div class="combo-number">${c.n}</div>
+      <div class="combo-name">${c.name}</div>
+      <div class="combo-skills">${c.skills.map(s => `<span class="combo-skill">${s}</span>`).join('')}</div>
+      <div class="combo-desc">${c.desc}</div>
+      <div class="combo-outcome">Result: ${c.outcome}</div>
+      <div class="combo-usefor">Best for: ${c.usefor}</div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('search').addEventListener('input', function() {
+  searchQ = this.value;
+  renderCards();
+});
+
+renderFilters();
+renderCards();
+renderCombos();
+</script>
+</body>
+</html>
